@@ -89,7 +89,13 @@
                 $progressPercent = round(($elapsedDays / $totalDays) * 100);
                 $daysRemaining = $today->gt($endDate) ? 0 : (int) $today->diffInDays($endDate);
 
-                $coverUrl = $stay->room->categorized_images['cover'] ?? ($stay->room->images[0] ?? 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80');
+                $rawCover = $stay->room->categorized_images['cover'] ?? ($stay->room->images[0] ?? null);
+if (is_array($rawCover)) {
+    $first = reset($rawCover);
+    $coverUrl = is_string($first) ? $first : 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80';
+} else {
+    $coverUrl = $rawCover ?: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80';
+}
                 $ownerPhone = preg_replace('/^0/', '62', $stay->room->kost->owner->phone ?? '6285123456789');
                 $waText = rawurlencode("Halo Kak {$stay->room->kost->owner->name}, saya penghuni kamar {$stay->room->room_name} di {$stay->room->kost->name} (Kode: {$stay->booking_code}).");
             @endphp

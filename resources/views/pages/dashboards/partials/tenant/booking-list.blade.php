@@ -64,7 +64,13 @@
         <div class="space-y-4">
             @foreach($bookings as $booking)
                 @php
-                    $thumbImg = $booking->room->categorized_images['cover'] ?? ($booking->room->images[0] ?? 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=400&q=80');
+                    $rawThumb = $booking->room->categorized_images['cover'] ?? ($booking->room->images[0] ?? null);
+if (is_array($rawThumb)) {
+    $first = reset($rawThumb);
+    $thumbImg = is_string($first) ? $first : 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80';
+} else {
+    $thumbImg = $rawThumb ?: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80';
+}
                     $endDate = \Carbon\Carbon::parse($booking->start_date)->addMonths($booking->duration_months)->endOfDay();
                     $isRejected = $booking->status === 'rejected';
                     $isApproved = in_array($booking->status, ['approved', 'active', 'completed']);

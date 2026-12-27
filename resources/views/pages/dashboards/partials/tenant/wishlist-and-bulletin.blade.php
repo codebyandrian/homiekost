@@ -18,7 +18,13 @@
                     @php
                         $wKost = $wish->kost;
                         $firstRoom = $wKost->rooms->first();
-                        $wImg = $firstRoom->categorized_images['cover'] ?? ($firstRoom->images[0] ?? 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80');
+                        $rawWImg = $wRoom->categorized_images['cover'] ?? ($wRoom->images[0] ?? null);
+if (is_array($rawWImg)) {
+    $first = reset($rawWImg);
+    $wImg = is_string($first) ? $first : 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80';
+} else {
+    $wImg = $rawWImg ?: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80';
+}
                         $minPrice = $wKost->rooms->min('price_per_month') ?? 0;
                     @endphp
 

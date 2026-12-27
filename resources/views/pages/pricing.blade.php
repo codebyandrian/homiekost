@@ -182,6 +182,182 @@
     </div>
 </div>
 
+<!-- Tabel Perbandingan Fitur Lengkap -->
+<section class="py-12 sm:py-16 bg-white border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Heading -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">
+                Perbandingan Fitur Lengkap
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1.5">
+                Bandingkan detail layanan dari setiap paket sebelum memilih yang paling pas untuk bisnis kost kamu.
+            </p>
+            <p class="text-[11px] font-medium text-primary-600 mt-2 sm:hidden">
+                ← Geser tabel ke samping untuk melihat semua paket →
+            </p>
+        </div>
+
+        <!-- Wrapper Scroll Horizontal Khusus HP -->
+        <div class="overflow-x-auto rounded-3xl border border-gray-200/80 shadow-xs">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+                <!-- Header -->
+                <thead>
+                    <tr class="border-b border-gray-200/80">
+                        <th class="sticky left-0 z-10 bg-gray-50 px-4 sm:px-6 py-5 text-xs sm:text-sm font-extrabold text-gray-900 w-[34%] sm:w-[32%] shadow-[1px_0_0_0_#e5e7eb]">
+                            List Fitur
+                        </th>
+                        <th class="bg-white px-4 py-5 text-center w-[22%]">
+                            <span class="block text-sm font-extrabold text-gray-900">Starter</span>
+                            <span class="block text-xs font-semibold text-gray-500 mt-0.5">Rp0 / bln</span>
+                        </th>
+                        <th class="bg-orange-50/70 px-4 py-5 text-center w-[23%] border-x border-orange-200/70">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-primary-500 text-white text-[9px] font-extrabold uppercase tracking-wider mb-1">
+                                Populer
+                            </span>
+                            <span class="block text-sm font-extrabold text-primary-600">Pro</span>
+                            <span class="block text-xs font-semibold text-primary-600/80 mt-0.5">Rp99.000 / bln</span>
+                        </th>
+                        <th class="bg-white px-4 py-5 text-center w-[23%]">
+                            <span class="block text-sm font-extrabold text-gray-900">Enterprise Ads</span>
+                            <span class="block text-xs font-semibold text-gray-500 mt-0.5">Rp249.000 / bln</span>
+                        </th>
+                    </tr>
+                </thead>
+
+                <!-- Isi Tabel -->
+                <tbody class="divide-y divide-gray-100 text-xs sm:text-sm">
+                    <!-- Baris 1 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Batas Properti & Kamar
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-600 font-medium">
+                            1 Kost<br><span class="text-[11px] text-gray-400">(Maks 3 Kamar)</span>
+                        </td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100 font-bold text-gray-900">
+                            Maks 5 Kost<br><span class="text-[11px] font-semibold text-primary-600">(Kamar Unlimited)</span>
+                        </td>
+                        <td class="px-4 py-4 text-center font-bold text-gray-900">
+                            Unlimited<br><span class="text-[11px] font-medium text-gray-500">Kost & Kamar</span>
+                        </td>
+                    </tr>
+
+                    <!-- Baris 2 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Tampil di List Pencarian
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-600 font-medium">Standar</td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100 font-bold text-primary-600">Prioritas Atas</td>
+                        <td class="px-4 py-4 text-center font-bold text-gray-900">Prioritas Teratas</td>
+                    </tr>
+
+                    <!-- Baris 3 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Fitur Survei & Chat WA Direct
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- Baris 4 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Badge Terverifikasi (Perisai)
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- Baris 5 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Pengingat Tagihan Otomatis WA
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- Baris 6 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Banner Rekomendasi Utama
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100 text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- Baris 7 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Broadcast Promo Penyewa
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100 text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- Baris 8 -->
+                    <tr class="hover:bg-gray-50/60 transition">
+                        <td class="sticky left-0 z-10 bg-white px-4 sm:px-6 py-4 font-semibold text-gray-800 shadow-[1px_0_0_0_#f3f4f6]">
+                            Laporan Keuangan & Laba Rugi
+                        </td>
+                        <td class="px-4 py-4 text-center text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center bg-orange-50/30 border-x border-orange-100 text-gray-300 font-bold">—</td>
+                        <td class="px-4 py-4 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-emerald-500 mx-auto">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                            </svg>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
 <script>
 function pricingHandler() {
     return {
