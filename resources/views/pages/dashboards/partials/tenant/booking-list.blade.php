@@ -9,6 +9,9 @@
 @endphp
 
 <div class="space-y-5" x-data="{
+    checkinModal: false,
+    checkinUrl: '',
+    checkinKostName: '',
     currentPage: 1,
     perPage: 4,
     items: {{ $bookingItemsData->toJson() }},
@@ -147,17 +150,14 @@ if (is_array($rawThumb)) {
     <!-- Tombol Konfirmasi Check-in (Escrow Hold & Release) -->
     @if($isApproved && $booking->payment_status === 'paid' && $booking->payment_method === 'midtrans')
         @if($booking->payout_status === 'held')
-            <form action="/tenant/bookings/{{ $booking->id }}/confirm-checkin" method="POST"
-                  onsubmit="return confirm('Pastikan kamu sudah tiba dan kondisi kamar sesuai. Dana akan dilepaskan ke pemilik kost.')">
-                @csrf
-                <button type="submit"
-                        class="px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-4 h-4">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>Konfirmasi Check-in</span>
-                </button>
-            </form>
+            <button type="button"
+                    @click="checkinModal = true; checkinUrl = '/tenant/bookings/{{ $booking->id }}/confirm-checkin'; checkinKostName = '{{ addslashes($booking->room->kost->name . ' — ' . $booking->room->room_name) }}'"
+                    class="px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Konfirmasi Check-in</span>
+            </button>
         @elseif($booking->payout_status === 'released')
             <span class="px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-xl text-xs font-bold inline-flex items-center gap-1">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-3.5 h-3.5">
@@ -291,4 +291,69 @@ if (is_array($rawThumb)) {
             </a>
         </div>
     @endif
+
+    <!-- Modal Konfirmasi Check-in Custom -->
+<div x-show="checkinModal"
+     x-cloak
+     @keydown.escape.window="checkinModal = false"
+     class="fixed inset-0 z-50 flex items-center justify-center p-4"
+     style="display: none;">
+
+    <!-- Backdrop Gelap + Blur -->
+    <div x-show="checkinModal"
+         x-transition:enter="ease-out duration-200"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="ease-in duration-150"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         @click="checkinModal = false"
+         class="fixed inset-0 bg-gray-900/50 backdrop-blur-xs"></div>
+
+    <!-- Box Modal -->
+    <div x-show="checkinModal"
+         x-transition:enter="ease-out duration-200"
+         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+         x-transition:leave="ease-in duration-150"
+         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+         x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+         class="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-gray-100 z-10">
+
+        <!-- Ikon Shield / Check -->
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+            </svg>
+        </div>
+
+        <!-- Judul & Deskripsi -->
+        <div class="text-center space-y-2">
+            <h3 class="text-lg font-extrabold text-gray-900">
+                Konfirmasi Check-in Kamar?
+            </h3>
+            <p class="text-xs font-bold text-primary-600" x-text="checkinKostName"></p>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed pt-1">
+                Pastikan kamu sudah tiba dan kondisi kamar sesuai deskripsi. Setelah dikonfirmasi, <strong class="text-gray-700">dana sewa akan dilepaskan</strong> ke pemilik kost.
+            </p>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="mt-6 flex flex-col-reverse sm:flex-row items-center gap-2.5">
+            <button type="button"
+                    @click="checkinModal = false"
+                    class="w-full sm:flex-1 py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition cursor-pointer">
+                Batal
+            </button>
+
+            <form :action="checkinUrl" method="POST" class="w-full sm:flex-1">
+                @csrf
+                <button type="submit"
+                        class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition shadow-xs cursor-pointer">
+                    Ya, Sudah Sesuai
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
 </div>
