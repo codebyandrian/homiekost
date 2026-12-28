@@ -138,7 +138,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         grid: { color: '#f3f4f6' },
                         ticks: {
                             font: { size: 10 },
-                            callback: (val) => val >= 1000000 ? 'Rp' + (val / 1000000).toFixed(1) + ' Jt' : (val >= 1000 ? 'Rp' + (val / 1000).toFixed(0) + ' Rb' : 'Rp' + val)
+                            callback: (val) => {
+                                const prefix = val < 0 ? '-Rp' : 'Rp';
+                                const absVal = Math.abs(val);
+                                if (absVal >= 1000000) return prefix + (absVal / 1000000).toFixed(1) + ' Jt';
+                                if (absVal >= 1000) return prefix + (absVal / 1000).toFixed(0) + ' Rb';
+                                return prefix + absVal;
+                            }
                         }
                     },
                     x: {
@@ -177,7 +183,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     },
                     tooltip: {
                         callbacks: {
-                            label: (ctx) => ctx.label + ': Rp' + Number(ctx.raw).toLocaleString('id-ID')
+                            label: (ctx) => {
+                                const v = Number(ctx.raw);
+                                return ctx.dataset.label + ': ' + (v < 0 ? '-Rp' : 'Rp') + Math.abs(v).toLocaleString('id-ID');
+                            }
                         }
                     }
                 }

@@ -1,4 +1,4 @@
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8">
+<div id="wishlist" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8 scroll-mt-24">
 
     <!-- KIRI (7 Kolom): Wishlist / Kost Tersimpan -->
     <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-gray-100 shadow-xs space-y-5">

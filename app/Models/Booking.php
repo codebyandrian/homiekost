@@ -30,7 +30,16 @@ class Booking extends Model
         'is_dp_paid',
         'payment_expires_at',
         'payout_status', 
-        'checked_in_at'
+        'checked_in_at',
+        'checkout_date',
+        'checkout_reason',
+        'checked_out_at',
+        'refund_bank_name',
+        'refund_account_number',
+        'refund_account_name',
+        'refunded_at',
+        'refund_proof_image',
+        'room_unit_id'
     ];
 
     protected $casts = [
@@ -52,4 +61,9 @@ class Booking extends Model
     {
         return $this->hasOne(Review::class, 'booking_id');
     }
+
+    public function roomUnit()
+{
+    return $this->belongsTo(\App\Models\RoomUnit::class, 'room_unit_id');
+}
 }

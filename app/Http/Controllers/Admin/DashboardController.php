@@ -32,6 +32,11 @@ class DashboardController extends Controller
         $dpBookingsCount = $allBookings->where('payment_scheme', 'dp')->count();
         $platformRevenue = $allBookings->where('payment_status', 'paid')->sum('platform_fee');
 
+        $refundBookings = $allBookings
+            ->where('status', 'rejected')
+            ->where('payment_status', 'refund_pending')
+            ->values();
+
         // Statistik Langganan Paket Mitra (Pro / Enterprise Ads)
         $subscriptions = collect();
         $subscriptionRevenue = 0;
@@ -62,7 +67,8 @@ class DashboardController extends Controller
             'platformRevenue',
             'subscriptions',
             'subscriptionRevenue',
-            'totalPlatformIncome'
+            'totalPlatformIncome',
+            'refundBookings'
         ));
     }
 

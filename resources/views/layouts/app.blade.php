@@ -15,7 +15,7 @@
         [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen pb-24 md:pb-0">
 
     <!-- Navbar Component -->
     @include('components.navbar')
@@ -26,7 +26,18 @@
     </main>
 
     <!-- Footer Component -->
-    @include('components.footer')
+    @if(request()->is('kost/*'))
+        <div class="hidden md:block">
+            @include('components.footer')
+        </div>
+    @else
+        @include('components.footer')
+    @endif
+
+    <!-- Bottom Navigation for Mobile -->
+    @unless(request()->is('kost/*'))
+        @include('components.bottom-nav')
+    @endunless
 
 </body>
 </html>

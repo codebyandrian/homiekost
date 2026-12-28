@@ -101,7 +101,7 @@
 
         <!-- Form Pengajuan Sewa -->
         @if($mainRoom)
-            <form action="/kost/{{ $mainRoom->id }}/book" method="POST" class="space-y-4">
+            <form id="pilih-kamar" action="/kost/{{ $mainRoom->id }}/book" method="POST" class="space-y-4 scroll-mt-24">
                 @csrf
 
                 <div class="p-3 bg-gray-50 rounded-2xl border border-gray-100 text-xs">
@@ -235,7 +235,7 @@
             <span>Chat Pemilik via WhatsApp</span>
         </a>
 
-        <div class="border-t border-gray-100 pt-4">
+        <div id="jadwal-survei" class="border-t border-gray-100 pt-4 scroll-mt-24">
             <h4 class="font-bold text-gray-900 text-xs mb-1">Jadwalkan Survei Gratis (Rp0)</h4>
             <p class="text-[11px] text-gray-400 mb-3">Lihat kondisi kamar secara langsung tanpa dipungut biaya sepeser pun.</p>
             
@@ -256,4 +256,35 @@
         </div>
     </div>
 
+</div>
+
+</div> <!-- ← penutup <div class="lg:col-span-4 sticky top-24 space-y-4"> -->
+
+ <!-- //////////////////////////////////////////////////////////////////////-->
+<!-- Docked Bottom Action Bar Khusus Mobile (Detail Kost) -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <div class="flex items-center justify-between gap-3">
+
+        <!-- Kiri: Harga Bersih (Tanpa Kepotong) -->
+        <div class="shrink-0">
+            <span class="block text-[10px] font-medium text-gray-500 leading-none mb-1">Mulai dari</span>
+            <p class="text-[15px] font-extrabold text-gray-900 leading-none whitespace-nowrap">
+                Rp{{ number_format($mainRoom ? $mainRoom->price_per_month : 0, 0, ',', '.') }}<span class="text-[11px] font-medium text-gray-400">/bln</span>
+            </p>
+        </div>
+
+        <!-- Kanan: 2 Tombol Ringkas & Proporsional -->
+        <div class="flex items-center gap-2">
+            <a href="#jadwal-survei"
+               class="h-10 px-3.5 bg-white hover:bg-gray-50 active:scale-95 text-gray-800 border border-gray-300 font-bold text-xs rounded-xl transition inline-flex items-center justify-center whitespace-nowrap">
+                Survei
+            </a>
+
+            <a href="#pilih-kamar"
+               class="h-10 px-5 bg-primary-500 hover:bg-primary-600 active:scale-95 text-white font-bold text-xs rounded-xl transition inline-flex items-center justify-center whitespace-nowrap">
+                Ajukan Sewa
+            </a>
+        </div>
+
+    </div>
 </div>

@@ -2,9 +2,10 @@
     $activeTenantsList = ($approvedBookings ?? collect())->map(function($b) {
         $rawPhone = preg_replace('/[^0-9]/', '', $b->tenant->phone ?? '');
         $waPhone = str_starts_with($rawPhone, '0') ? '62' . substr($rawPhone, 1) : $rawPhone;
+        $cleanName = trim(str_replace('(Penyewa)', '', $b->tenant->name));
         return [
             'id' => $b->id,
-            'name' => $b->tenant->name,
+            'name' => $cleanName,
             'phone' => $b->tenant->phone ?? '-',
             'wa' => $waPhone,
             'kost_id' => $b->room->kost->id ?? null,
@@ -21,24 +22,45 @@
          selectedKostId: '{{ ($kosts ?? collect())->first()->id ?? '' }}',
          promoTitle: 'Promo Perpanjangan Sewa Hemat 10%!',
          promoCode: 'HEMAT10',
+         promoValidUntil: '{{ now()->addDays(14)->format('Y-m-d') }}',
          promoContent: 'Khusus penghuni aktif yang memperpanjang masa sewa minimal 3 bulan sebelum jatuh tempo, nikmati potongan langsung 10% + gratis cuci setrika 5 kg.',
+         copied: false,
          tenants: {{ \Illuminate\Support\Js::from($activeTenantsList) }},
          get targetTenants() {
              if (!this.selectedKostId) return this.tenants;
              return this.tenants.filter(t => String(t.kost_id) === String(this.selectedKostId));
+         },
+         get formattedValidDate() {
+             if (!this.promoValidUntil) return '';
+             const d = new Date(this.promoValidUntil + 'T00:00:00');
+             return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
          },
          applyPreset(title, code, content) {
              this.promoTitle = title;
              this.promoCode = code;
              this.promoContent = content;
          },
-         buildWaLink(tenant) {
-             const codeLine = this.promoCode ? '\nKode Promo: *' + this.promoCode + '*\n' : '\n';
-             const msg = 'Halo Kak ' + tenant.name + ' (' + tenant.room_name + ' - ' + tenant.kost_name + '),\n\n'
-                 + '*' + this.promoTitle + '*' + codeLine + '\n'
+         buildPromoText(recipientLine = 'Halo Kak,') {
+             const codeLine = this.promoCode ? '\nKode Referensi: *' + this.promoCode.toUpperCase() + '*' : '';
+             const dateLine = this.formattedValidDate ? '\nBerlaku s/d: *' + this.formattedValidDate + '*' : '';
+             const claimLine = this.promoCode
+                 ? 'Cara klaim: Tunjukkan pesan/kode *' + this.promoCode.toUpperCase() + '* ini saat konfirmasi via WhatsApp ya Kak!'
+                 : 'Balas pesan ini untuk klaim penawaran spesialnya ya Kak!';
+             return recipientLine + '\n\n'
+                 + '*' + this.promoTitle + '*' + codeLine + dateLine + '\n\n'
                  + this.promoContent + '\n\n'
-                 + 'Klaim penawaran spesial ini sekarang dengan membalas pesan ini ya Kak!';
+                 + claimLine;
+         },
+         buildWaLink(tenant) {
+             const msg = this.buildPromoText('Halo Kak ' + tenant.name + ' (' + tenant.room_name + ' - ' + tenant.kost_name + '),');
              return 'https://wa.me/' + tenant.wa + '?text=' + encodeURIComponent(msg);
+         },
+         copyPromoText() {
+             const text = this.buildPromoText('Halo Kak,');
+             navigator.clipboard.writeText(text).then(() => {
+                 this.copied = true;
+                 setTimeout(() => this.copied = false, 2000);
+             });
          }
      }">
 
@@ -49,7 +71,7 @@
             <div class="pb-4 border-b border-gray-100">
                 <span class="px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[10px] font-extrabold uppercase">Eksklusif Enterprise Ads</span>
                 <h3 class="text-base sm:text-lg font-extrabold text-gray-900 mt-1">Buat Kampanye Broadcast Promo</h3>
-                <p class="text-xs text-gray-500">Rancang penawaran diskon perpanjangan, referral, atau promo kamar kosong dan sebarkan ke penghuni.</p>
+                <p class="text-xs text-gray-500">Rancang penawaran diskon perpanjangan, referral, atau promo kamar kosong dan sebarkan via WhatsApp.</p>
             </div>
 
             <!-- Preset Promo Siap Pakai -->
@@ -79,21 +101,28 @@
                     @csrf
                     <input type="hidden" name="type" value="promo">
 
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Target Properti Kost</label>
+                        <select name="kost_id" x-model="selectedKostId" required
+                            class="w-full px-3.5 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-800">
+                            @foreach($kosts as $k)
+                                <option value="{{ $k->id }}">{{ $k->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Target Properti Kost</label>
-                            <select name="kost_id" x-model="selectedKostId" required
-                                class="w-full px-3.5 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-800">
-                                @foreach($kosts as $k)
-                                    <option value="{{ $k->id }}">{{ $k->name }}</option>
-                                @endforeach
-                            </select>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Kode Referensi Promo (Opsional)</label>
+                            <input type="text" x-model="promoCode" placeholder="Contoh: HEMAT10"
+                                class="w-full px-3.5 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-mono font-bold text-primary-600 uppercase">
+                            <span class="text-[10px] text-gray-400 mt-1 block">Penghuni menunjukkan kode ini saat konfirmasi di WA.</span>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Kode Voucher / Promo (Opsional)</label>
-                            <input type="text" x-model="promoCode" placeholder="Contoh: HEMAT10"
-                                class="w-full px-3.5 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-mono font-bold text-primary-600 uppercase">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Berlaku Hingga</label>
+                            <input type="date" x-model="promoValidUntil" min="{{ date('Y-m-d') }}"
+                                class="w-full px-3.5 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-800">
                         </div>
                     </div>
 
@@ -136,24 +165,35 @@
                     </span>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-200/80 space-y-2">
+                <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-200/80 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <h4 class="font-extrabold text-gray-900 text-sm" x-text="promoTitle || 'Headline Promo'"></h4>
-                        <span x-show="promoCode" class="px-2 py-0.5 rounded-md bg-white border border-orange-200 font-mono text-[10px] font-extrabold text-primary-600 shrink-0" x-text="promoCode"></span>
+                        <span x-show="promoCode" class="px-2 py-0.5 rounded-md bg-white border border-orange-200 font-mono text-[10px] font-extrabold text-primary-600 shrink-0 uppercase" x-text="promoCode"></span>
                     </div>
                     <p class="text-xs text-gray-600 leading-relaxed whitespace-pre-line" x-text="promoContent || 'Detail penawaran akan tampil di sini...'"></p>
+                    <div class="pt-2 border-t border-orange-200/60 flex items-center justify-between gap-2 text-[10px]">
+                        <span class="text-gray-500 font-medium" x-show="formattedValidDate">
+                            Berlaku s/d <strong class="text-gray-800" x-text="formattedValidDate"></strong>
+                        </span>
+                        <span class="text-primary-600 font-bold ml-auto">Klaim via WhatsApp</span>
+                    </div>
                 </div>
             </div>
 
             <!-- Blast WhatsApp Penghuni -->
             <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs space-y-4">
-                <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 gap-2">
                     <div>
                         <h4 class="text-sm font-extrabold text-gray-900">Sebar Promo via WhatsApp</h4>
-                        <p class="text-[11px] text-gray-500">Kirim materi promo di atas langsung ke WA penghuni.</p>
+                        <p class="text-[11px] text-gray-500">Kirim japri atau salin teks untuk grup WA/Status.</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold" x-text="targetTenants.length + ' Kontak'"></span>
+                    <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold shrink-0" x-text="targetTenants.length + ' Kontak'"></span>
                 </div>
+
+                <button type="button" @click="copyPromoText()"
+                    class="w-full py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <span x-text="copied ? 'Teks Promo Berhasil Disalin!' : 'Salin Teks Promo (Untuk Grup WA / Story)'"></span>
+                </button>
 
                 <template x-if="targetTenants.length > 0">
                     <div class="space-y-2.5 max-h-52 overflow-y-auto pr-1">

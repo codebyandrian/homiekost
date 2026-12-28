@@ -95,4 +95,34 @@ class PayoutController extends Controller
 
         return back()->with('success', 'Pengajuan ditolak dan saldo berhasil dikembalikan ke Owner.');
     }
+
+public function markRefunded(Request $request, $id)
+    {
+        $request->validate([
+            'refund_proof_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $booking = \App\Models\Booking::where('id', $id)
+            ->where('status', 'rejected')
+            ->where('payment_status', 'refund_pending')
+            ->first();
+
+        if (!$booking) {
+            return back()->with('error', 'Data antrean refund tidak ditemukan atau sudah diproses.');
+        }
+
+        $proofPath = null;
+        if ($request->hasFile('refund_proof_image')) {
+            $proofPath = $request->file('refund_proof_image')->store('refunds/proofs', 'public');
+        }
+
+        $booking->update([
+            'payment_status'     => 'refunded',
+            'payout_status'      => 'refunded',
+            'refunded_at'        => now(),
+            'refund_proof_image' => $proofPath,
+        ]);
+
+        return back()->with('success', "Refund untuk kode {$booking->booking_code} berhasil ditandai selesai!");
+    }
 }

@@ -90,6 +90,12 @@ Route::middleware(['auth', 'role:tenant'])->group(function () {
 
     Route::post('/kost/{id}/survey', [\App\Http\Controllers\TenantFeatureController::class, 'storeSurvey'])
     ->name('kost.survey.store');
+
+    Route::post('/tenant/bookings/{id}/request-checkout', [App\Http\Controllers\Tenant\BookingController::class, 'requestCheckout'])
+    ->name('tenant.bookings.request-checkout');
+
+    Route::post('/tenant/bookings/{id}/refund-account', [TenantBookingController::class, 'submitRefundAccount'])
+    ->name('tenant.bookings.refund-account');
 });
 
 // Protected Dashboard Routes for Owner
@@ -98,6 +104,8 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
     Route::post('/owner/bookings/{id}/approve', [OwnerBookingController::class, 'approve']);
     Route::post('/owner/bookings/{id}/reject', [OwnerBookingController::class, 'reject']);
     Route::post('/owner/bookings/{id}/mark-installment-paid', [OwnerBookingController::class, 'markInstallmentPaid']);
+    Route::post('/owner/bookings/{id}/confirm-checkout', [OwnerBookingController::class, 'confirmCheckout'])
+        ->name('owner.bookings.confirm-checkout');
 
     // Penanganan Komplain, Survei, & Pengumuman Kost
     Route::post('/owner/complaints/{id}/respond', [OwnerBookingController::class, 'respondComplaint']);
@@ -140,4 +148,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // Proses Pencairan Withdraw
     Route::post('/admin/withdrawals/{id}/complete', [AdminPayoutController::class, 'completeWithdrawal']);
     Route::post('/admin/withdrawals/{id}/reject', [AdminPayoutController::class, 'rejectWithdrawal']);
+
+    Route::post('/admin/bookings/{id}/mark-refunded', [\App\Http\Controllers\Admin\PayoutController::class, 'markRefunded'])
+    ->name('admin.bookings.mark-refunded');
 });

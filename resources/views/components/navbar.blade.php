@@ -83,4 +83,63 @@
             </div>
         </div>
     </div>
+
+    </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown (Tempel di sini) -->
+    <div x-show="open"
+         x-cloak
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-2"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-2"
+         @click.away="open = false"
+         class="md:hidden bg-white border-t border-gray-100 shadow-lg px-4 py-4 space-y-1.5">
+
+        <a href="/#cari" @click="open = false" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Cari Kost</a>
+        <a href="/#alur" @click="open = false" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Alur Sewa</a>
+        <a href="/#fitur" @click="open = false" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Keunggulan</a>
+        <a href="/#faq" @click="open = false" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">FAQ</a>
+        <a href="/#mitra" @click="open = false" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Sewa Properti (Mitra)</a>
+
+        <div class="pt-3 mt-2 border-t border-gray-100">
+            @auth
+                <div class="px-4 py-2 mb-2 bg-gray-50 rounded-xl flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-primary-500 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-gray-900 truncate">{{ auth()->user()->name }}</p>
+                        <p class="text-[11px] text-gray-500 truncate">{{ auth()->user()->email }}</p>
+                    </div>
+                </div>
+
+                @if(auth()->user()->role === 'admin')
+                    <a href="/admin/dashboard" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Panel Admin</a>
+                @elseif(auth()->user()->role === 'owner')
+                    <a href="/owner/dashboard" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Dashboard Mitra</a>
+                @else
+                    <a href="/tenant/dashboard" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Riwayat Sewa Saya</a>
+                @endif
+
+                <a href="/profile" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary-500 transition">Pengaturan Profil</a>
+
+                <form action="/logout" method="POST" class="mt-2">
+                    @csrf
+                    <button type="submit" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-red-600 hover:bg-red-50 transition cursor-pointer">
+                        Keluar Akun
+                    </button>
+                </form>
+            @else
+                <div class="flex flex-col gap-2">
+                    <a href="/login" class="w-full text-center py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm rounded-xl transition">Masuk</a>
+                    <a href="/register" class="w-full text-center py-2.5 bg-primary-500 hover:bg-primary-600 text-white font-bold text-sm rounded-xl transition">Daftar</a>
+                </div>
+            @endauth
+        </div>
+    </div>
+
 </nav>

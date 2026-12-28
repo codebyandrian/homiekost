@@ -1,5 +1,5 @@
 @php
-    $activeBookings = $bookings->whereIn('status', ['approved', 'active'])
+    $activeBookings = $bookings->whereIn('status', ['approved', 'active', 'checkout_requested'])
         ->filter(function ($booking) {
             $endDate = \Carbon\Carbon::parse($booking->start_date)
                 ->addMonths($booking->duration_months)
@@ -191,8 +191,8 @@
 
                 <!-- 3. Action Footer: Pisahkan Aksi Sekunder & Utama -->
                 <div class="px-5 sm:px-7 py-4 bg-gray-50/40 border-t border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                    <!-- Kiri: Aksi Sekunder (Ringan) -->
-                    <div class="flex items-center gap-2">
+                   <!-- Kiri: Aksi Sekunder (Ringan) -->
+                    <div class="flex flex-wrap items-center gap-2">
                         <a href="/kost/{{ $stay->room->kost->slug }}"
                            class="flex-1 sm:flex-initial px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-bold text-xs rounded-xl transition text-center">
                             Detail Kamar
@@ -206,6 +206,59 @@
                                 </svg>
                                 <span>Beri Ulasan</span>
                             </button>
+                        @endif
+
+                        @if($stay->status === 'checkout_requested')
+                            <span class="px-3.5 py-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 font-bold text-xs">
+                                Menunggu Konfirmasi Check-Out
+                            </span>
+                        @else
+                            <div x-data="{ checkoutModal: false }" class="inline-block flex-1 sm:flex-initial">
+                                <button type="button" @click="checkoutModal = true"
+                                    class="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-red-50 text-gray-500 hover:text-red-600 border border-gray-200 hover:border-red-200 font-bold text-xs rounded-xl transition cursor-pointer">
+                                    Ajukan Check-Out
+                                </button>
+
+                                <!-- Modal Pengajuan Check-Out -->
+                                <div x-show="checkoutModal" x-cloak
+                                     class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-gray-900/50 backdrop-blur-xs">
+                                    <div @click.outside="checkoutModal = false"
+                                         class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 text-left">
+                                        <div>
+                                            <span class="px-2.5 py-0.5 rounded-md bg-orange-50 text-primary-600 text-[10px] font-extrabold uppercase">Berhenti Sewa</span>
+                                            <h3 class="text-base font-extrabold text-gray-900 mt-1">Ajukan Check-Out Kamar</h3>
+                                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+                                                Penghentian sewa lebih awal <strong>tidak memproses refund otomatis</strong> di sistem. Silakan koordinasi serah terima kunci dengan pemilik kost.
+                                            </p>
+                                        </div>
+
+                                        <form action="/tenant/bookings/{{ $stay->id }}/request-checkout" method="POST" class="space-y-3">
+                                            @csrf
+                                            <div>
+                                                <label class="block text-xs font-bold text-gray-700 mb-1">Tanggal Rencana Keluar</label>
+                                                <input type="date" name="checkout_date" min="{{ date('Y-m-d') }}" required
+                                                    class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-800">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-bold text-gray-700 mb-1">Alasan Keluar (Opsional)</label>
+                                                <textarea name="checkout_reason" rows="2" placeholder="Contoh: Selesai magang / pindah domisili"
+                                                    class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-800"></textarea>
+                                            </div>
+
+                                            <div class="flex items-center justify-end gap-2 pt-2">
+                                                <button type="button" @click="checkoutModal = false"
+                                                    class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs cursor-pointer">
+                                                    Batal
+                                                </button>
+                                                <button type="submit"
+                                                    class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-black text-white font-bold text-xs cursor-pointer">
+                                                    Kirim Pengajuan
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
                         @endif
                     </div>
 

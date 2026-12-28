@@ -228,4 +228,56 @@ class BookingController extends Controller
 
     return back()->with('success', 'Check-in dikonfirmasi! Dana sewa telah dilepaskan ke saldo pemilik kost.');
 }
+
+public function requestCheckout(Request $request, $id)
+{
+    $request->validate([
+        'checkout_date' => 'required|date|after_or_equal:today',
+        'checkout_reason' => 'nullable|string|max:500',
+    ]);
+
+    $booking = Booking::where('id', $id)
+        ->where('tenant_id', auth()->id())
+        ->where('status', 'approved')
+        ->firstOrFail();
+
+    $booking->update([
+        'status' => 'checkout_requested',
+        'checkout_date' => $request->checkout_date,
+        'checkout_reason' => $request->checkout_reason,
+    ]);
+
+    return back()->with('success', 'Pengajuan check-out berhasil dikirim ke pemilik kost. Silakan koordinasi serah terima kunci.');
+}
+
+public function submitRefundAccount(Request $request, $id)
+{
+    $request->validate([
+        'refund_bank_name'      => 'required|string|max:50',
+        'refund_account_number' => 'required|string|max:50',
+        'refund_account_name'   => 'required|string|max:100',
+    ], [
+        'refund_bank_name.required'      => 'Pilih atau isi nama bank / e-wallet.',
+        'refund_account_number.required' => 'Nomor rekening / e-wallet wajib diisi.',
+        'refund_account_name.required'   => 'Nama pemilik rekening wajib diisi.',
+    ]);
+
+    $booking = Booking::where('id', $id)
+        ->where('tenant_id', auth()->id())
+        ->where('status', 'rejected')
+        ->where('payment_status', 'refund_pending')
+        ->first();
+
+    if (!$booking) {
+        return back()->with('error', 'Data booking refund tidak ditemukan atau sudah diproses.');
+    }
+
+    $booking->update([
+        'refund_bank_name'      => trim($request->refund_bank_name),
+        'refund_account_number' => trim($request->refund_account_number),
+        'refund_account_name'   => trim($request->refund_account_name),
+    ]);
+
+    return back()->with('success', 'Data rekening refund berhasil disimpan! Tim Admin Homiekost akan segera memproses pengembalian dana kamu.');
+}
 }

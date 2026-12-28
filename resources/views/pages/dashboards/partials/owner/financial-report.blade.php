@@ -12,10 +12,72 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
+<style>
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Sembunyikan sidebar, topbar, dan elemen navigasi dashboard */
+    aside, nav, header, .print-hidden {
+        display: none !important;
+    }
+
+    /* Pastikan area laporan full width tanpa shadow */
+    main, #top, #laporan-keuangan {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        background: #ffffff !important;
+    }
+
+    /* Hindari card/chart/tabel terpotong di tengah halaman */
+    .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
+</style>
+
 <div id="laporan-keuangan" class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-7" x-data="{ expenseModal: false, periodMode: '{{ $periodMode }}' }">
 
-    <!-- Header Laporan Eksekutif & Filter -->
-    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-gray-100 pb-6">
+    <!-- KOP LAPORAN KHUSUS CETAK / PDF -->
+    <div class="hidden print:flex items-start justify-between border-b-2 border-gray-900 pb-4 mb-5">
+        <div>
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-[#f97316] text-white font-black text-base flex items-center justify-center">
+                    H
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight text-gray-900">homiekost</span>
+                    <span class="block text-[9px] font-bold uppercase tracking-widest text-[#f97316] -mt-1">Executive Financial Report</span>
+                </div>
+            </div>
+            <p class="text-[11px] text-gray-500 mt-2">
+                Mitra Pemilik: <strong class="text-gray-900">{{ auth()->user()->name }}</strong>
+                @if(auth()->user()->email) • {{ auth()->user()->email }} @endif
+            </p>
+        </div>
+
+        <div class="text-right">
+            <p class="text-sm font-extrabold text-gray-900">Laporan Laba / Rugi & Arus Kas</p>
+            <p class="text-[11px] font-semibold text-gray-600 mt-0.5">Periode: {{ $periodLabel }}</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">Dicetak: {{ now()->format('d M Y, H:i') }} WIB</p>
+        </div>
+    </div>
+
+    <!-- Header Laporan Eksekutif & Filter (Disembunyikan saat cetak) -->
+    <div class="print:hidden flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-gray-100 pb-6">
         <div>
             <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-bold text-primary-600 uppercase tracking-wider bg-orange-50 px-3 py-1 rounded-lg">
@@ -86,5 +148,21 @@
 
     <!-- 3. Modal Catat Pengeluaran -->
     @include('pages.dashboards.partials.owner.finance.expense-modal')
+
+    <!-- FOOTER & TANDA TANGAN KHUSUS CETAK / PDF -->
+    <div class="hidden print:flex items-end justify-between pt-6 mt-6 border-t border-gray-200 print-avoid-break">
+        <div class="text-[10px] text-gray-400 space-y-0.5">
+            <p class="font-bold text-gray-600">Dokumen ini dibuat secara otomatis oleh sistem Homiekost.</p>
+            <p>Data mencakup pendapatan sewa terealisasi dan beban operasional tercatat pada periode {{ $periodLabel }}.</p>
+        </div>
+
+        <div class="text-center w-48">
+            <p class="text-[10px] text-gray-500 mb-10">Semarang, {{ now()->format('d M Y') }}</p>
+            <div class="border-t border-gray-800 pt-1">
+                <p class="text-xs font-extrabold text-gray-900">{{ auth()->user()->name }}</p>
+                <p class="text-[10px] text-gray-500">Pemilik Properti</p>
+            </div>
+        </div>
+    </div>
 
 </div>
